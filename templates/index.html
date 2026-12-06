@@ -1,0 +1,33 @@
+◈ FileShieldSTATIC FILE THREAT ANALYZER
+FILE THREAT ANALYSIS
+
+Check a file before you open it.
+FileShield checks selected file indicators without running the file. It is an educational static analyzer, not antivirus software.
+
+Choose a file to scan
+Maximum upload size: {{ max_mb }} MB. The app does not keep an uploaded copy; the web framework may use temporary storage while handling it.
+
+{% if error %}
+{{ error }}
+{% endif %}
+No file chosen Analyze file →
+Sanitize a document
+Best effort: removes selected active content from PDF or Office files and downloads a separate copy. The original is not changed. The output is not guaranteed safe.
+
+{% if sanitize_error %}
+{{ sanitize_error }}
+{% endif %}
+No file chosen Create cleaned copy →
+01
+Static checks
+The selected file is inspected as data. The app does not execute it.
+
+02
+Clear findings
+Warnings show a reason and their contribution to the score.
+
+03
+Coverage status
+The report lists what FileShield could not deeply inspect.
+
+FileShield · Static File Threat Analyzer
