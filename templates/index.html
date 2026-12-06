@@ -1,53 +1,69 @@
-◈ FileShield STATIC FILE THREAT ANALYZER
-FILE THREAT ANALYSIS
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FileShield | Static File Threat Analyzer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main class="shell">
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">◈</span> FileShield</a>
+    <span class="tag"><span class="status-dot"></span> STATIC FILE THREAT ANALYZER</span>
+  </header>
 
-Know what’s inside
-before you open it.
-Inspect a file for selected threat indicators. FileShield scans it as data and never executes it.
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">FILE THREAT ANALYSIS</p>
+      <h1>Know what’s inside<br>before you open it.</h1>
+      <p class="lede">Inspect a file for selected threat indicators. FileShield scans it as data and never executes it.</p>
+      <div class="hero-points"><span>Local scanning</span><span>25 MB upload limit</span><span>Clear findings</span></div>
+    </div>
+    <aside class="hero-visual" aria-label="FileShield static analysis illustration">
+      <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+      <div class="shield-mark">FS</div>
+      <span class="visual-label label-top">STATIC SCAN</span>
+      <span class="visual-label label-bottom"><i></i> FILE NOT EXECUTED</span>
+      <span class="visual-spark spark-one"></span><span class="visual-spark spark-two"></span>
+    </aside>
+  </section>
 
-Local scanning25 MB upload limitClear findings
-FS
-STATIC SCAN FILE NOT EXECUTED
-START HERE
+  <section class="section-heading"><div><p class="eyebrow">START HERE</p><h2>Choose what you want to do</h2></div><p class="section-hint">Files are inspected locally by this running app.</p></section>
+  <section class="tool-grid">
+    <article class="panel tool-card scan-card">
+      <div class="tool-top"><span class="tool-icon">⌕</span><span class="tool-index">01 / SCAN</span></div>
+      <h3>Analyze a file</h3>
+      <p class="tool-description">Check file type, hashes, selected indicators and YARA rules. Review the score and coverage notes before deciding what to do.</p>
+      {% if error %}<div class="error" role="alert">{{ error }}</div>{% endif %}
+      <form action="{{ url_for('scan') }}" method="post" enctype="multipart/form-data">
+        <label class="file-picker"><input type="file" name="file" required aria-label="Choose a file to scan"><span class="picker-icon">＋</span><span class="picker-copy"><strong>Choose a file</strong><small>Up to {{ max_mb }} MB</small></span><span class="picker-arrow">↗</span></label>
+        <button class="primary-button" type="submit">Analyze file <span aria-hidden="true">→</span></button>
+      </form>
+      <p class="micro-note">The app does not intentionally retain an uploaded copy. Temporary framework storage may be used.</p>
+    </article>
 
-Choose what you want to do
-Files are inspected locally by this running app.
+    <article class="panel tool-card sanitize-card">
+      <div class="tool-top"><span class="tool-icon sanitize-icon">✦</span><span class="tool-index">02 / CLEAN COPY</span></div>
+      <h3>Sanitize a document</h3>
+      <p class="tool-description">Create a separate PDF or Office copy with selected active content removed. The original stays unchanged.</p>
+      {% if sanitize_error %}<div class="error" role="alert">{{ sanitize_error }}</div>{% endif %}
+      <form action="{{ url_for('sanitize') }}" method="post" enctype="multipart/form-data">
+        <label class="file-picker"><input type="file" name="file" accept=".pdf,.docx,.docm,.xlsx,.xlsm,.pptx,.pptm" required aria-label="Choose a PDF or Office document to sanitize"><span class="picker-icon">＋</span><span class="picker-copy"><strong>Choose a document</strong><small>PDF or Office · up to {{ max_mb }} MB</small></span><span class="picker-arrow">↗</span></label>
+        <button class="secondary-button" type="submit">Create cleaned copy <span aria-hidden="true">→</span></button>
+      </form>
+      <p class="micro-note warning-note">Best effort only. A cleaned copy is not guaranteed safe; scan and review it before use.</p>
+    </article>
+  </section>
 
-⌕01 / SCAN
-Analyze a file
-Check file type, hashes, selected indicators and YARA rules. Review the score and coverage notes before deciding what to do.
-
-{% if error %}
-{{ error }}
-{% endif %}
-No file chosen＋Choose a fileUp to {{ max_mb }} MB↗ Analyze file →
-The app does not intentionally retain an uploaded copy. Temporary framework storage may be used.
-
-✦02 / CLEAN COPY
-Sanitize a document
-Create a separate PDF or Office copy with selected active content removed. The original stays unchanged.
-
-{% if sanitize_error %}
-{{ sanitize_error }}
-{% endif %}
-No file chosen＋Choose a documentPDF or Office · up to {{ max_mb }} MB↗ Create cleaned copy →
-Best effort only. A cleaned copy is not guaranteed safe; scan and review it before use.
-
-WHAT TO EXPECT
-
-A scan report you can explain
-Static indicators support review; they do not prove safety.
-
-01
-Static checks
-Selected file properties are inspected without running the file.
-
-02
-Visible reasons
-Findings describe matched indicators and their score contribution.
-
-03
-Coverage notes
-The report shows which parts could not be deeply inspected.
-
-FileShieldStatic File Threat Analyzer · Educational tool, not antivirus software
+  <section class="how-section">
+    <div class="section-heading"><div><p class="eyebrow">WHAT TO EXPECT</p><h2>A scan report you can explain</h2></div><p class="section-hint">Static indicators support review; they do not prove safety.</p></div>
+    <div class="steps-grid">
+      <article class="step"><span class="step-number">01</span><div><h3>Static checks</h3><p>Selected file properties are inspected without running the file.</p></div></article>
+      <article class="step"><span class="step-number">02</span><div><h3>Visible reasons</h3><p>Findings describe matched indicators and their score contribution.</p></div></article>
+      <article class="step"><span class="step-number">03</span><div><h3>Coverage notes</h3><p>The report shows which parts could not be deeply inspected.</p></div></article>
+    </div>
+  </section>
+  <footer><span>FileShield</span><span>Static File Threat Analyzer · Educational tool, not antivirus software</span></footer>
+</main>
+</body>
+</html>
