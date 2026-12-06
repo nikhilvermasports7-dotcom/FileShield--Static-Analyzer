@@ -1,0 +1,2 @@
+# All project features are installed by requirements.txt.
+-r requirements.txt

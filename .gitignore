@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.py[cod]
+instance/
+uploads/
+.env
+work/
+outputs/
+*.log
+.pytest_cache/
+data/ml_training.csv

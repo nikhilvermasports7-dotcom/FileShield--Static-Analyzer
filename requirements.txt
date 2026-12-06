@@ -1,0 +1,5 @@
+Flask>=3.0,<4.0
+pikepdf>=9,<11
+yara-x>=1.25,<2
+scikit-learn>=1.5,<2
+shap>=0.54.1,<0.55

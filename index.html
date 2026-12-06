@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FileShield | Static File Check</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body><main class="shell">
+  <header class="topbar"><a class="brand" href="/">◈ FileShield</a><span class="tag">STATIC FILE THREAT ANALYZER</span></header>
+  <section class="hero"><p class="eyebrow">FILE THREAT ANALYSIS</p><h1>Check a file before you open it.</h1>
+    <p class="lede">FileShield checks selected file indicators without running the file. It is an educational static analyzer, not antivirus software.</p>
+  </section>
+  <section class="panel upload"><h2>Choose a file to scan</h2><p class="muted">Maximum upload size: {{ max_mb }} MB. The app does not keep an uploaded copy; the web framework may use temporary storage while handling it.</p>
+    {% if error %}<div class="error" role="alert">{{ error }}</div>{% endif %}
+    <form action="{{ url_for('scan') }}" method="post" enctype="multipart/form-data">
+      <input type="file" name="file" required aria-label="Choose a file">
+      <button type="submit">Analyze file <span aria-hidden="true">→</span></button>
+    </form>
+  </section>
+  <section class="panel upload"><h2>Sanitize a document</h2><p class="muted">Best effort: removes selected active content from PDF or Office files and downloads a separate copy. The original is not changed. The output is not guaranteed safe.</p>
+    {% if sanitize_error %}<div class="error" role="alert">{{ sanitize_error }}</div>{% endif %}
+    <form action="{{ url_for('sanitize') }}" method="post" enctype="multipart/form-data">
+      <input type="file" name="file" accept=".pdf,.docx,.docm,.xlsx,.xlsm,.pptx,.pptm" required aria-label="Choose PDF or Office document to sanitize">
+      <button type="submit">Create cleaned copy <span aria-hidden="true">→</span></button>
+    </form>
+  </section>
+  <section class="cards">
+    <article class="mini"><span>01</span><h3>Static checks</h3><p>The selected file is inspected as data. The app does not execute it.</p></article>
+    <article class="mini"><span>02</span><h3>Clear findings</h3><p>Warnings show a reason and their contribution to the score.</p></article>
+    <article class="mini"><span>03</span><h3>Coverage status</h3><p>The report lists what FileShield could not deeply inspect.</p></article>
+  </section>
+  <footer>FileShield · Static File Threat Analyzer</footer>
+</main></body></html>
