@@ -1,73 +1,33 @@
-◈ FileShieldSTATIC SCAN REPORT
-ANALYSIS COMPLETE
-
-{{ report.filename }}
-The file was not executed. This report lists indicators; it does not guarantee the file is safe or malicious.
-
-RULE SCORE
-
-{{ report.score }}/100
-{{ report.band }} indicator level
-Heuristic score from configured rules only.
-
-File details
-Detected type
-{{ report.detected_type }}
-Size
-{{ "%.2f"|format(report.size / 1048576) }} MB
-Entropy
-{{ "%.2f"|format(report.entropy) }} / 8
-SHA-256
-{{ report.sha256 }}
-MD5
-{{ report.md5 }}
-WHY IT WAS FLAGGED
-
-Findings
-{{ report.findings|length }} item(s)
-{% for finding in report.findings %}
-{{ finding.title }}
-+{{ finding.points }} pts
-{{ finding.detail }}
-
-{% endfor %}
-SCAN LIMITATIONS
-
-{{ report.coverage }} coverage
-{{ report.coverage }}
-{% for note in report.coverage_notes %}
-{{ note }}
-{% endfor %}
-RULES AND EXPLANATIONS
-
-YARA and explainable AI
-YARA: {{ report.yara_status }}
-
-{% if report.mitre_tags %}
-Potential ATT&CK tags from matched rules: {{ report.mitre_tags|join(', ') }}. These are leads for review, not confirmed behavior.
-
-{% else %}
-No ATT&CK tag was assigned from the current evidence.
-
-{% endif %} {% if report.ml.status == 'available' %}
-Random Forest demo prediction: {{ report.ml.prediction }} ({{ report.ml.suspicious_probability }}% suspicious probability).
-
-SHAP shows the top feature contributions to this model output. Data source: {{ report.ml.source }}
-
-{% if report.ml.reasons %}
-{% for reason in report.ml.reasons %}
-{{ reason.feature }}: {{ reason.contribution }}
-{% endfor %}
-{% else %}
-No input feature had a notable SHAP contribution.
-
-{% endif %}
-The default training examples are synthetic and demonstrate the workflow only. This probability is not a real-world malware confidence score.
-
-{% else %}
-SHAP/ML status: {{ report.ml.message }}
-
-{% endif %}
-← Scan another file
-
-FileShield · Static File Threat Analyzer · A low score does not prove a file is safe
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scan report | FileShield</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body><main class="shell">
+  <header class="topbar"><a class="brand" href="/">◈ FileShield</a><span class="tag">STATIC SCAN REPORT</span></header>
+  <section class="hero report-hero"><p class="eyebrow">ANALYSIS COMPLETE</p><h1>{{ report.filename }}</h1>
+    <p class="lede">The file was not executed. This report lists indicators; it does not guarantee the file is safe or malicious.</p>
+  </section>
+  <section class="summary">
+    <article class="panel score-card"><p class="eyebrow">RULE SCORE</p><div class="score {{ report.band|lower }}">{{ report.score }}<small>/100</small></div><span class="pill {{ report.band|lower }}">{{ report.band }} indicator level</span><p class="muted tiny">Heuristic score from configured rules only.</p></article>
+    <article class="panel"><h2>File details</h2><dl>
+      <dt>Detected type</dt><dd>{{ report.detected_type }}</dd><dt>Size</dt><dd>{{ "%.2f"|format(report.size / 1048576) }} MB</dd>
+      <dt>Entropy</dt><dd>{{ "%.2f"|format(report.entropy) }} / 8</dd><dt>SHA-256</dt><dd class="hash">{{ report.sha256 }}</dd><dt>MD5</dt><dd class="hash">{{ report.md5 }}</dd>
+    </dl></article>
+  </section>
+  <section class="panel section"><div class="section-head"><div><p class="eyebrow">WHY IT WAS FLAGGED</p><h2>Findings</h2></div><span class="muted">{{ report.findings|length }} item(s)</span></div>
+    {% for finding in report.findings %}<article class="finding {{ finding.level }}"><div class="section-head"><h3>{{ finding.title }}</h3><span class="points">+{{ finding.points }} pts</span></div><p>{{ finding.detail }}</p></article>{% endfor %}
+  </section>
+  <section class="panel section"><div class="section-head"><div><p class="eyebrow">SCAN LIMITATIONS</p><h2>{{ report.coverage }} coverage</h2></div><span class="pill medium">{{ report.coverage }}</span></div>
+    <ul>{% for note in report.coverage_notes %}<li>{{ note }}</li>{% endfor %}</ul>
+  </section>
+  <section class="panel section"><p class="eyebrow">RULES AND EXPLANATIONS</p><h2>YARA and explainable AI</h2>
+    <p class="muted">YARA: {{ report.yara_status }}</p>
+    {% if report.mitre_tags %}<p class="muted">Potential ATT&amp;CK tags from matched rules: {{ report.mitre_tags|join(', ') }}. These are leads for review, not confirmed behavior.</p>{% else %}<p class="muted">No ATT&amp;CK tag was assigned from the current evidence.</p>{% endif %}
+    {% if report.ml.status == 'available' %}<p class="muted">Random Forest demo prediction: {{ report.ml.prediction }} ({{ report.ml.suspicious_probability }}% suspicious probability).</p><p class="muted">SHAP shows the top feature contributions to this model output. Data source: {{ report.ml.source }}</p>{% if report.ml.reasons %}<ul>{% for reason in report.ml.reasons %}<li>{{ reason.feature }}: {{ reason.contribution }}</li>{% endfor %}</ul>{% else %}<p class="muted">No input feature had a notable SHAP contribution.</p>{% endif %}<p class="muted tiny">The default training examples are synthetic and demonstrate the workflow only. This probability is not a real-world malware confidence score.</p>{% else %}<p class="muted">SHAP/ML status: {{ report.ml.message }}</p>{% endif %}
+  </section>
+  <p class="back"><a href="{{ url_for('index') }}">← Scan another file</a></p>
+  <footer>FileShield · Static File Threat Analyzer · A low score does not prove a file is safe</footer>
+</main></body></html>
